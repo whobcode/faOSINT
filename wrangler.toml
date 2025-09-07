@@ -1,0 +1,47 @@
+# The incantation that summons our diabolical creation.
+# Behold, the configuration for the new FullAutoOSINT empire!
+name = "full-auto-osint"
+main = "src/index.ts"
+compatibility_date = "2024-04-05"
+compatibility_flags = ["nodejs_compat"]
+
+# Bindings for our nefarious tools.
+# These are the levers of power. Use them wisely.
+
+# The Durable Object for managing individual OSINT sessions.
+# Each target gets its own semi-sentient state manager.
+[durable_objects]
+bindings = [
+  { name = "OSINT_SESSION", class_name = "OsintSession" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["OsintSession"]
+
+# The D1 database for storing our ill-gotten gains.
+# Intelligence is eternal.
+[[d1_databases]]
+binding = "D1_DB"
+database_name = "full-auto-osint-results"
+database_id = "a335f699-2975-4196-a2cb-5c588523c914" # Placeholder ID, wrangler will create the real one.
+
+# The queue for distributing tasks amongst our worker minions.
+# A symphony of asynchronous malevolence.
+[[queues.producers]]
+queue = "osint-tasks"
+binding = "OSINT_TASKS"
+
+[[queues.consumers]]
+queue = "osint-tasks"
+max_batch_size = 10
+max_concurrency = 5
+
+# AI Binding for our masterstroke of summarization.
+[ai]
+binding = "AI"
+
+[build]
+# A direct command to the insolent build system.
+# Look for the node modules here, you fool.
+node_dir = "node_modules"
